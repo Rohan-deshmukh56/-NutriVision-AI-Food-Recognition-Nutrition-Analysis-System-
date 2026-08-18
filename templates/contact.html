@@ -1,0 +1,514 @@
+{% extends 'base_new.html' %} {% block content %}
+<div class="contact-wrapper">
+    <div class="section-container">
+        <!-- HERO SECTION -->
+        <div class="contact-hero" data-aos="fade-down" data-aos-duration="800">
+            <h1>Get In Touch</h1>
+            <p>Have questions about FoodVision? We'd love to hear from you. Get in touch with our team.</p>
+        </div>
+
+        <!-- CONTACT INFO CARDS -->
+        <div class="contact-info-grid">
+            <div class="contact-info-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>College Address</h3>
+                <p>Department of Artificial Intelligence and Data Science</p>
+                <p>Fabtech Technical Campus Sangola</p>
+                <p>Maharashtra - 413307</p>
+                <p>India</p>
+            </div>
+
+            <div class="contact-info-card" data-aos="zoom-in" data-aos-delay="150">
+                <div class="info-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email</h3>
+                <p><a href="mailto:rohandeshmukh1042004@gmail.com">rohandeshmukh1042004@gmail.com</a></p>
+                <p style="margin-top: 1rem;"><strong>Response Time</strong></p>
+                <p>Within 24 hours</p>
+            </div>
+
+            <div class="contact-info-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="info-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Phone</h3>
+                <p>+91 94044 84508</p>
+                <p>+91 93220 83112</p>
+                <p>+91 95797 37163</p>
+                <p style="margin-top: 1rem;"><strong>Response Time</strong></p>
+                <p>Within 24 hours</p>
+            </div>
+        </div>
+
+        <!-- CONTACT FORM & MAP -->
+        <div class="contact-main">
+            <!-- FORM -->
+            <div class="contact-form-section" data-aos="fade-right" data-aos-duration="800">
+                <h2>Send a Message</h2>
+
+                {% if success %}
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully.
+                </div>
+                {% endif %}
+
+                <form method="POST" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-control" placeholder="Message Subject" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" class="form-control" placeholder="Type your message here..." rows="6" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="subscribe" checked>
+                            Subscribe to our newsletter for updates
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- PROJECT INFO SECTION -->
+            <div class="project-info-section" data-aos="fade-left" data-aos-duration="800">
+                <div class="project-info-card">
+                    <h2><i class="fas fa-user-tie"></i> Project Guide</h2>
+                    <div class="guide-info">
+                        <p class="name">Prof. J.V.MADANE</p>
+                        <p class="office"><strong>Department:</strong> Artificial Intelligence And Data Science</p>
+                        <p class="phone"><strong>Phone:</strong> +91 98341 01499</p>
+                    </div>
+                </div>
+
+                <div class="project-info-card">
+                    <h2><i class="fas fa-users"></i> Development Team</h2>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="team-avatar-blank"><i class="fas fa-user"></i></div>
+                            <h4>Rohan Deshmukh</h4>
+                            <p>Lead Developer</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-avatar-blank"><i class="fas fa-user"></i></div>
+                            <h4>Suraj Lohar</h4>
+                            <p>ML Engineer (Model Train)</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-avatar-blank"><i class="fas fa-user"></i></div>
+                            <h4>Rushi Chippa</h4>
+                            <p>UI/UX Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-info-card">
+                    <h2><i class="fas fa-code"></i> Project Links</h2>
+                    <div class="project-links">
+                        <a href="#" class="project-link">
+                            <i class="fab fa-github"></i> GitHub Repository
+                        </a>
+                        <a href="#" class="project-link">
+                            <i class="fas fa-book"></i> Documentation
+                        </a>
+                        <a href="#" class="project-link">
+                            <i class="fas fa-file"></i> Project Report
+                        </a>
+                        <a href="#" class="project-link">
+                            <i class="fas fa-presentation"></i> Presentation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ SECTION -->
+        <div class="faq-section" data-aos="fade-up" data-aos-duration="800">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>What foods can FoodVision detect?</h4>
+                    <p>FoodVision can currently detect 6 main food categories: Pizza, Hamburger, Salad, Ice Cream, Apple Pie, and Fried Rice. We're constantly expanding our food database.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>How accurate is the AI model?</h4>
+                    <p>Our MobileNetV2-based deep learning model achieves 95%+ accuracy on the test dataset. Accuracy may vary based on image quality and lighting conditions.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Is my data safe?</h4>
+                    <p>Yes! We take data privacy seriously. Uploaded images are processed securely and not stored without your consent. Read our privacy policy for more details.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Can I use FoodVision offline?</h4>
+                    <p>Currently, FoodVision requires an internet connection to access the cloud-based model. Offline functionality is on our roadmap.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>How is nutrition data calculated?</h4>
+                    <p>Nutrition information is sourced from the USDA FoodData Central database and adjusted based on typical serving sizes. For medical purposes, consult a nutritionist.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Can I export my detection history?</h4>
+                    <p>Yes! Premium users can export their complete detection history and nutrition reports as PDF files.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .contact-wrapper {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 4rem 2rem 2rem;
+    }
+    
+    .contact-hero {
+        text-align: center;
+        color: white;
+        margin-bottom: 3rem;
+    }
+    
+    .contact-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .contact-hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+    
+    .contact-info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+    
+    .contact-info-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .info-icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 1rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: white;
+    }
+    
+    .contact-info-card h3 {
+        margin: 1rem 0 0.5rem;
+        font-size: 1.2rem;
+    }
+    
+    .contact-info-card p {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    .contact-info-card a {
+        color: #2E7D32;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    .contact-main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+    
+    .contact-form-section {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contact-form-section h2 {
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+    }
+    
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border: 1.5px solid #E8E8E8;
+        border-radius: 0.8rem;
+        font-size: 0.95rem;
+        background: #F9F9F9;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #2E7D32;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+    }
+    
+    textarea.form-control {
+        resize: vertical;
+        font-family: inherit;
+    }
+    
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #666;
+        cursor: pointer;
+    }
+    
+    .checkbox-label input {
+        cursor: pointer;
+        accent-color: #2E7D32;
+        width: 18px;
+        height: 18px;
+    }
+    
+    .btn-lg {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        width: 100%;
+    }
+    
+    .project-info-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .project-info-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .project-info-card h2 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+        color: #2E7D32;
+    }
+    
+    .guide-info p {
+        margin: 0.5rem 0;
+        color: #666;
+        font-size: 0.95rem;
+    }
+    
+    .guide-info .name {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #333;
+    }
+    
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+    
+    .team-member {
+        text-align: center;
+    }
+    
+    .team-avatar-blank {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        margin: 0 auto 0.5rem;
+        background: #E0E0E0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #9E9E9E;
+        font-size: 1.6rem;
+        border: 2px dashed #BDBDBD;
+    }
+    
+    .team-member h4 {
+        margin: 0.5rem 0 0.25rem;
+        font-size: 0.95rem;
+    }
+    
+    .team-member p {
+        margin: 0;
+        color: #666;
+        font-size: 0.8rem;
+    }
+    
+    .project-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .project-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        background: #F9F9F9;
+        border-radius: 0.8rem;
+        color: #2E7D32;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .project-link:hover {
+        background: #F0F8F5;
+        transform: translateX(5px);
+    }
+    
+    .faq-section {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 3rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .faq-section h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+    }
+    
+    .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .faq-item {
+        padding: 1.5rem;
+        background: #F9F9F9;
+        border-radius: 0.8rem;
+        border-left: 3px solid #2E7D32;
+    }
+    
+    .faq-item h4 {
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+        color: #333;
+    }
+    
+    .faq-item p {
+        margin: 0;
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    .alert {
+        padding: 1rem;
+        border-radius: 0.8rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .alert-success {
+        background: #C8E6C9;
+        color: #1B5E20;
+        border: 1px solid #66BB6A;
+    }
+    
+    @media (max-width: 1024px) {
+        .contact-info-grid {
+            grid-template-columns: 1fr;
+        }
+        .contact-main {
+            grid-template-columns: 1fr;
+        }
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+        .faq-grid {
+            grid-template-columns: 1fr;
+        }
+        .team-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 640px) {
+        .contact-hero h1 {
+            font-size: 2rem;
+        }
+        .team-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

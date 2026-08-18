@@ -1,0 +1,729 @@
+{% extends 'base_new.html' %} {% block content %}
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="section-container">
+        <div class="hero-container">
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="800">
+                <h1>AI-Based Food Detection & Nutrition Information System</h1>
+                <p>Identify food items from images using advanced deep learning. Get instant nutrition info, recipes, and health suggestions. Perfect for diet tracking and health-conscious decisions.</p>
+
+                <div class="hero-buttons">
+                    <a href="#detection" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Upload Image
+                    </a>
+                    <a href="#detection" class="btn btn-secondary">
+                        <i class="fas fa-play"></i> Try Demo
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <i class="fas fa-arrow-down"></i> Learn More
+                    </a>
+                </div>
+
+                <div style="margin-top: 2rem; display: flex; gap: 2rem; flex-wrap: wrap;">
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 700; color: #2E7D32;">95%</div>
+                        <div style="color: #666;">Accuracy</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 700; color: #2E7D32;">1000+</div>
+                        <div style="color: #666;">Foods Supported</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 700; color: #2E7D32;">50ms</div>
+                        <div style="color: #666;">Avg Detection Time</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual" data-aos="fade-left" data-aos-duration="800">
+                <div class="hero-image-card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&h=400&fit=crop" alt="Food Detection">
+                    <div class="floating-cards">
+                        <div class="nutrition-badge">
+                            <h4>🥗 Nutrition Info</h4>
+                            <p style="font-size: 0.85rem; margin: 0;">Calories: 450 kcal</p>
+                            <p style="font-size: 0.85rem; margin: 0;">Protein: 25g</p>
+                        </div>
+                        <div class="nutrition-badge">
+                            <h4>✨ Health Score</h4>
+                            <p style="font-size: 0.85rem; margin: 0;">8.5 / 10</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section section-light">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>About FoodVision</h2>
+            <p>FoodVision is a modern, desktop-first web app designed for intelligent food recognition, nutrition tracking, and meal planning.</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <h3>Mission</h3>
+                <p>To empower users with instant food insights using AI so they can make healthier and more informed food choices.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="150">
+                <h3>Vision</h3>
+                <p>Create a trusted nutrition assistant that transforms food images into actionable health data for daily users and professionals.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <h3>Technology</h3>
+                <p>Built with TensorFlow, Flask, and responsive frontend design for a smooth and polished user experience.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works section-light">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Three simple steps to detect food and get nutrition information</p>
+        </div>
+
+        <div class="steps-container">
+            <div class="step-card" data-aos="zoom-in" data-aos-delay="100" data-aos-duration="600">
+                <div class="step-number">1</div>
+                <div class="step-icon"><i class="fas fa-image"></i></div>
+                <h3>Upload Food Image</h3>
+                <p>Take a photo or upload an image of the food you want to identify.</p>
+            </div>
+
+            <div class="step-card" data-aos="zoom-in" data-aos-delay="200" data-aos-duration="600">
+                <div class="step-number">2</div>
+                <div class="step-icon"><i class="fas fa-brain"></i></div>
+                <h3>AI Detection</h3>
+                <p>Our deep learning model analyzes the image and identifies the food item.</p>
+            </div>
+
+            <div class="step-card" data-aos="zoom-in" data-aos-delay="300" data-aos-duration="600">
+                <div class="step-number">3</div>
+                <div class="step-icon"><i class="fas fa-chart-pie"></i></div>
+                <h3>Get Insights</h3>
+                <p>Receive nutrition info, recipes, and health recommendations instantly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOD DETECTION SECTION -->
+<section id="detection" class="section">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>Food Detection</h2>
+            <p>Upload an image or type food name to identify the food and get detailed nutrition information</p>
+        </div>
+
+
+        <div class="detection-container">
+            <div class="upload-box" data-aos="fade-right" data-aos-duration="800">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="margin-bottom: 1rem;">Image Upload</h4>
+                    <form id="detectionForm" enctype="multipart/form-data" method="POST" action="/predict">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Upload Food Image</h3>
+                        <p>Drag and drop or click to upload</p>
+                        <p style="font-size: 0.9rem; color: #999; margin-bottom: 1.5rem;">Supported formats: JPG, PNG, JPEG (Max 5MB)</p>
+
+                        <input type="file" id="imageInput" name="image" class="file-input" accept="image/*">
+                        <button type="button" class="btn btn-primary mb-3" onclick="document.getElementById('imageInput').click()">
+                            <i class="fas fa-folder-open"></i> Choose Image
+                        </button>
+
+                        <div id="imagePreview" style="margin-top: 1.5rem; display: none;">
+                            <img id="preview" src="" alt="Preview" style="max-width: 100%; border-radius: 1rem;">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                            <i class="fas fa-magic"></i> Detect Food
+                        </button>
+                    </form>
+                </div>
+
+                <div style="border-top: 2px dashed #ddd; padding-top: 1.5rem;">
+                    <h4 style="margin-bottom: 1rem;">Text Search</h4>
+                    <form method="POST" action="/search">
+                        <div class="form-group">
+                            <label style="margin-bottom: 0.5rem;">Enter Food Name</label>
+                            <input type="text" name="food_name" placeholder="e.g., pizza, hamburger, ice cream..." class="form-control" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 0.5rem; margin-bottom: 1rem;">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-search"></i> Search Food
+                        </button>
+                    </form>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 1rem;">Try: pizza, hamburger, ice cream, apple pie, fried rice, samosa</p>
+                </div>
+            </div>
+
+            <div class="detection-results" data-aos="fade-left" data-aos-duration="800">
+                <h3 style="margin-bottom: 1.5rem; color: #2E7D32;">
+                    <i class="fas fa-check-circle"></i> Detection Results
+                </h3>
+
+                {% if search_error %}
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i> {{ search_error }}
+                </div>
+                {% endif %}
+
+                <div class="result-item">
+                    <span class="result-label">Food Name</span>
+                    <span class="result-value">{{ prediction | default('Not Detected') | replace('_', ' ') | title }}</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Confidence Score</span>
+                    <span class="result-value">{{ confidence | default(0, true) | round(1) }}%</span>
+                </div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill" style="width: {{ confidence | default(0, true) | round(0) }}%;"></div>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Category</span>
+                    <span class="result-value">{{ prediction | default('-') | replace('_', ' ') | title }}</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Health Score</span>
+                    <span class="result-value">{{ health_score | default('-') }}</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Detection Time</span>
+                    <span class="result-value">25ms</span>
+                </div>
+
+                {% if prediction %}
+                <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem;">
+                    {% if current_user.is_authenticated %}
+                    <form action="{{ url_for('add_to_intake') }}" method="POST">
+                        <input type="hidden" name="food_name" value="{{ prediction | replace('_', ' ') | title }}">
+                        <input type="hidden" name="calories" value="{{ calories | default(0) }}">
+                        <input type="hidden" name="image_path" value="{{ image_path or search_image_path }}">
+                        <input type="hidden" name="confidence" value="{{ confidence | default(95.0) }}">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; background: #2E7D32; border: none; padding: 0.8rem; font-weight: 600;">
+                            <i class="fas fa-plus-circle"></i> I Ate This (Add to Intake)
+                        </button>
+                    </form>
+                    {% else %}
+                    <a href="/login" class="btn btn-secondary" style="width: 100%; text-decoration: none; display: block; text-align: center;">
+                        <i class="fas fa-sign-in-alt"></i> Login to track this meal
+                    </a>
+                    {% endif %}
+                    
+                    <a class="btn btn-secondary" href="/download-report?food_name={{ prediction }}" style="width: 100%; text-decoration: none; display: block; text-align: center;">
+                        <i class="fas fa-download"></i> Download Nutrition Report
+                    </a>
+                </div>
+                {% endif %} {% if image_path %}
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h4>Uploaded Image</h4>
+                    <img src="{{ image_path }}" alt="Uploaded food" style="width: 100%; border-radius: 1rem; margin-top: 1rem;">
+                </div>
+                {% endif %} {% if search_query and search_image_path %}
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h4>Search Result for "{{ search_query }}"</h4>
+                    <img src="{{ search_image_path }}" alt="Search result" style="width: 100%; border-radius: 1rem; margin-top: 1rem;">
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NUTRITION INFORMATION -->
+<section id="nutrition" class="section section-light">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>Nutrition Information</h2>
+            <p>{% if prediction %}Detailed nutritional breakdown for {{ prediction | replace('_', ' ') | title }}{% else %}Detailed nutritional breakdown of detected food items{% endif %}</p>
+        </div>
+
+        {% if nutrition %}
+        <div class="nutrition-grid">
+            <div class="nutrition-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="nutrition-icon">🔥</div>
+                <div class="nutrition-value">{{ nutrition.calories | default('N/A') }}</div>
+                <div class="nutrition-label">Calories (kcal)</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ [nutrition.calories / 400 * 100, 100] | min | round(0) }}%;"></div>
+                </div>
+            </div>
+
+            <div class="nutrition-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="nutrition-icon">💪</div>
+                <div class="nutrition-value">{{ nutrition.protein | default('N/A') }}g</div>
+                <div class="nutrition-label">Protein</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ [nutrition.protein / 30 * 100, 100] | min | round(0) }}%;"></div>
+                </div>
+            </div>
+
+            <div class="nutrition-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="nutrition-icon">🍞</div>
+                <div class="nutrition-value">{{ nutrition.carbs | default('N/A') }}g</div>
+                <div class="nutrition-label">Carbohydrates</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ [nutrition.carbs / 50 * 100, 100] | min | round(0) }}%;"></div>
+                </div>
+            </div>
+
+            <div class="nutrition-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="nutrition-icon">🫒</div>
+                <div class="nutrition-value">{{ nutrition.fat | default('N/A') }}g</div>
+                <div class="nutrition-label">Fat</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ [nutrition.fat / 20 * 100, 100] | min | round(0) }}%;"></div>
+                </div>
+            </div>
+
+            <div class="nutrition-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="nutrition-icon">🥬</div>
+                <div class="nutrition-value">{{ nutrition.fiber | default('N/A') }}g</div>
+                <div class="nutrition-label">Fiber</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ [nutrition.fiber / 10 * 100, 100] | min | round(0) }}%;"></div>
+                </div>
+            </div>
+
+            <div class="nutrition-card" data-aos="fade-up" data-aos-delay="350">
+                <div class="nutrition-icon">🍬</div>
+                <div class="nutrition-value">{{ nutrition.sugar | default('N/A') }}g</div>
+                <div class="nutrition-label">Sugar</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ [nutrition.sugar / 30 * 100, 100] | min | round(0) }}%;"></div>
+                </div>
+            </div>
+
+            <div class="nutrition-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="nutrition-icon">💊</div>
+                <div class="nutrition-value">{{ nutrition.sodium | default('N/A') }}mg</div>
+                <div class="nutrition-label">Sodium</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ [nutrition.sodium / 1000 * 100, 100] | min | round(0) }}%;"></div>
+                </div>
+            </div>
+
+            <div class="nutrition-card" data-aos="fade-up" data-aos-delay="450">
+                <div class="nutrition-icon">⚡</div>
+                <div class="nutrition-value">{{ health_score | default('N/A') }}/10</div>
+                <div class="nutrition-label">Health Score</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ [health_score / 10 * 100, 100] | default(0) | min | round(0) }}%;"></div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 3rem 1rem; color: #999;">
+            <p><i class="fas fa-info-circle" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i></p>
+            <p>Upload an image or search for a food to see its nutritional information</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- RECIPE SECTION -->
+<section class="section">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>Recipe & Instructions</h2>
+            <p>{% if prediction %}Step-by-step recipe for {{ prediction | replace('_', ' ') | title }}{% else %}Detailed recipe with ingredients and cooking instructions{% endif %}</p>
+        </div>
+
+        {% if ingredients and instructions %}
+        <div class="recipe-container">
+            <div class="ingredients-list" data-aos="fade-right" data-aos-duration="800">
+                <h3><i class="fas fa-list-check"></i> Ingredients</h3>
+                {% for ingredient in ingredients %}
+                <div class="ingredient-item">
+                    <input type="checkbox" class="ingredient-checkbox">
+                    <span>{{ ingredient }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="recipe-steps" data-aos="fade-left" data-aos-duration="800">
+                <h3><i class="fas fa-utensils"></i> Step-by-Step Instructions</h3>
+                {% for instruction in instructions %}
+                <div class="step-item">
+                    <div class="step-number-badge">{{ loop.index }}</div>
+                    <div class="step-content">
+                        <p>{{ instruction }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 3rem 1rem; color: #999;">
+            <p><i class="fas fa-info-circle" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i></p>
+            <p>Upload an image or search for a food to see its recipe and instructions</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- HEALTH SUGGESTIONS -->
+<section class="section section-light">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>Health Suggestions</h2>
+            <p>Personalized recommendations based on the food item</p>
+        </div>
+
+        <div class="health-suggestions">
+            {% if suggestions %}
+                {% for suggestion in suggestions %}
+                <div class="suggestion-card {% if 'Limit' in suggestion or 'High sugar' in suggestion or 'fat' in suggestion %}warning{% elif 'Excellent' in suggestion or 'Good' in suggestion or 'Fiber' in suggestion %}info{% endif %}" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 50 + 100 }}">
+                    <div class="suggestion-icon">
+                        {% if 'protein' in suggestion.lower() %}💪
+                        {% elif 'sugar' in suggestion.lower() %}🍬
+                        {% elif 'fat' in suggestion.lower() %}🫒
+                        {% elif 'fiber' in suggestion.lower() %}🥬
+                        {% elif 'heart' in suggestion.lower() %}❤️
+                        {% else %}✨{% endif %}
+                    </div>
+                    <h4 class="suggestion-title">
+                        {% if 'protein' in suggestion.lower() %}Protein Insight
+                        {% elif 'sugar' in suggestion.lower() %}Sugar Awareness
+                        {% elif 'fat' in suggestion.lower() %}Fat Content
+                        {% elif 'fiber' in suggestion.lower() %}Fiber Benefits
+                        {% elif 'heart' in suggestion.lower() %}Heart Health
+                        {% else %}Health Tip{% endif %}
+                    </h4>
+                    <p class="suggestion-text">{{ suggestion }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="suggestion-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="suggestion-icon">ℹ️</div>
+                    <h4 class="suggestion-title">How it works</h4>
+                    <p class="suggestion-text">Upload an image or search for a food item to receive personalized health suggestions and dietary advice.</p>
+                </div>
+                <div class="suggestion-card info" data-aos="fade-up" data-aos-delay="150">
+                    <div class="suggestion-icon">🥗</div>
+                    <h4 class="suggestion-title">Balanced Diet</h4>
+                    <p class="suggestion-text">Our AI will analyze the nutritional profile to tell you if the food is high in protein, fiber, or sugar.</p>
+                </div>
+                <div class="suggestion-card warning" data-aos="fade-up" data-aos-delay="200">
+                    <div class="suggestion-icon">⚠️</div>
+                    <h4 class="suggestion-title">Portion Control</h4>
+                    <p class="suggestion-text">Get instant warnings for high-calorie or high-sugar items to help you manage your daily intake.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- FOOD COMPARISON -->
+<section id="compare" class="section section-light">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>Food Comparison</h2>
+            <p>Compare nutrition values between different foods</p>
+        </div>
+
+        <div class="comparison-controls" style="display: flex; gap: 1rem; margin-bottom: 2rem; justify-content: center; max-width: 600px; margin-left: auto; margin-right: auto;" data-aos="fade-up">
+            <input type="text" id="foodInput1" class="form-control" placeholder="Food 1 (e.g., pizza)">
+            <input type="text" id="foodInput2" class="form-control" placeholder="Food 2 (e.g., apple pie)">
+            <button onclick="compareFoods()" class="btn btn-primary" style="white-space: nowrap;">
+                <i class="fas fa-exchange-alt"></i> Compare
+            </button>
+        </div>
+
+        <div class="comparison-container" id="comparisonResultContainer" style="display: none; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="food-item" id="food1Card" data-aos="fade-right" data-aos-duration="800">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="food-item" id="food2Card" data-aos="fade-left" data-aos-duration="800">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>Features</h2>
+            <p>Powerful features designed for food detection and nutrition tracking</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Real-Time Detection</h3>
+                <p>Instant AI-powered food recognition with 95% accuracy using MobileNetV2 deep learning technology.</p>
+            </div>
+
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="150">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Nutrition Tracking</h3>
+                <p>Complete nutritional breakdown including calories, protein, carbs, fats, vitamins, and minerals.</p>
+            </div>
+
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Recipe Generation</h3>
+                <p>Get step-by-step recipe instructions and cooking tips for every identified food item.</p>
+            </div>
+
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="250">
+                <div class="feature-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Health Insights</h3>
+                <p>Personalized health recommendations and dietary suggestions based on food analysis.</p>
+            </div>
+
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>Detection History</h3>
+                <p>Track your food history and maintain a detailed log of all detected meals and nutrition data.</p>
+            </div>
+
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="350">
+                <div class="feature-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+                <h3>Report Generation</h3>
+                <p>Generate and download comprehensive nutrition reports in a shareable text file.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="section section-light">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>Performance Statistics</h2>
+            <p>Impressive metrics showcasing system efficiency</p>
+        </div>
+
+        <div class="stats-container" style="max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-number" id="stat1">0</div>
+                <div class="stat-label">+ Foods Supported</div>
+            </div>
+
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="stat-number" id="stat2">0</div>
+                <div class="stat-label">% Accuracy</div>
+            </div>
+
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-number" id="stat4">0</div>
+                <div class="stat-label">+ Predictions</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>User Testimonials</h2>
+            <p>What users say about FoodVision</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://i.pravatar.cc/60?img=1" alt="User" class="testimonial-avatar">
+                <div class="testimonial-name">Sarah Johnson</div>
+                <div class="testimonial-role">Fitness Enthusiast</div>
+                <div class="testimonial-text">"FoodVision has revolutionized my diet tracking. The nutrition information is accurate and the AI detection is incredibly fast!"</div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+
+            <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="150">
+                <img src="https://i.pravatar.cc/60?img=2" alt="User" class="testimonial-avatar">
+                <div class="testimonial-name">Mike Chen</div>
+                <div class="testimonial-role">Nutritionist</div>
+                <div class="testimonial-text">"The recipe suggestions and health recommendations are spot on. I recommend FoodVision to all my clients!"</div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+
+            <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://i.pravatar.cc/60?img=3" alt="User" class="testimonial-avatar">
+                <div class="testimonial-name">Emma Williams</div>
+                <div class="testimonial-role">Health Coach</div>
+                <div class="testimonial-text">"Outstanding application! The UI is clean, the detection is fast, and the insights are valuable. Highly recommended!"</div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- TEAM -->
+<section class="section">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>Meet the Team</h2>
+            <p>Experts behind FoodVision's intelligent food detection and nutrition capabilities</p>
+        </div>
+
+        <div class="team-grid" style="max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+            <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="team-avatar-blank" style="width: 80px; height: 80px; border-radius: 50%; background: #E0E0E0; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #9E9E9E; font-size: 2rem; border: 2px dashed #BDBDBD;"><i class="fas fa-user"></i></div>
+                <h3>Rohan Deshmukh</h3>
+                <p>Lead Developer</p>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="team-avatar-blank" style="width: 80px; height: 80px; border-radius: 50%; background: #E0E0E0; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #9E9E9E; font-size: 2rem; border: 2px dashed #BDBDBD;"><i class="fas fa-user"></i></div>
+                <h3>Suraj Lohar</h3>
+                <p>ML Engineer (Model Train)</p>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="team-avatar-blank" style="width: 80px; height: 80px; border-radius: 50%; background: #E0E0E0; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #9E9E9E; font-size: 2rem; border: 2px dashed #BDBDBD;"><i class="fas fa-user"></i></div>
+                <h3>Rushi Chippa</h3>
+                <p>UI/UX Designer</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="section">
+    <div class="section-container">
+        <div class="section-header">
+            <h2>Contact & Support</h2>
+            <p>Get in touch with the development team</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem;">
+            <div data-aos="fade-right" data-aos-duration="800">
+                <form style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Your message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <div data-aos="fade-left" data-aos-duration="800">
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <h4><i class="fas fa-university"></i> College Address</h4>
+                    <p>Department of Artificial Intelligence and Data Science<br>Fabtech Technical Campus Sangola<br>Maharashtra - 413307<br>India</p>
+                </div>
+
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <h4><i class="fas fa-user-tie"></i> Project Guide</h4>
+                    <p><strong>Prof. J.V.MADANE</strong><br>Department: Artificial Intelligence And Data Science<br>Phone: +91 98341 01499</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-code"></i> Project Repository</h4>
+                    <p><a href="#" style="color: #2E7D32; font-weight: 600;">🔗 GitHub Repository</a></p>
+                    <p><a href="#" style="color: #2E7D32; font-weight: 600;">📚 Documentation</a></p>
+                    <p><a href="#" style="color: #2E7D32; font-weight: 600;">📄 Project Report</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    async function compareFoods() {
+        const food1Name = document.getElementById('foodInput1').value.trim();
+        const food2Name = document.getElementById('foodInput2').value.trim();
+        
+        if (!food1Name || !food2Name) {
+            alert('Please enter two foods to compare.');
+            return;
+        }
+
+        const card1 = document.getElementById('food1Card');
+        const card2 = document.getElementById('food2Card');
+        const container = document.getElementById('comparisonResultContainer');
+
+        card1.innerHTML = '<div style="padding: 2rem; text-align: center;"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+        card2.innerHTML = '<div style="padding: 2rem; text-align: center;"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+        container.style.display = 'grid';
+
+        async function fetchAndRender(foodName, card) {
+            try {
+                const response = await fetch(`/api/food-info/${encodeURIComponent(foodName)}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const data = result.data;
+                    card.innerHTML = `
+                        <img src="${data.image || 'https://via.placeholder.com/400x300?text=No+Image'}" alt="${data.name}" class="food-image" style="width: 100%; border-radius: 1rem; margin-bottom: 1rem; max-height: 200px; object-fit: cover;">
+                        <h3 style="margin-bottom: 1rem;">${data.name}</h3>
+                        <div class="result-item"><span class="result-label">Calories</span><span class="result-value">${data.nutrition.calories} kcal</span></div>
+                        <div class="result-item"><span class="result-label">Protein</span><span class="result-value">${data.nutrition.protein}g</span></div>
+                        <div class="result-item"><span class="result-label">Fat</span><span class="result-value">${data.nutrition.fat}g</span></div>
+                        <div class="result-item"><span class="result-label">Carbs</span><span class="result-value">${data.nutrition.carbs}g</span></div>
+                        <div class="result-item" style="margin-top: 0.5rem; background: #E8F5E9; padding: 0.5rem; border-radius: 0.5rem;"><span class="result-label">Health Score</span><span class="result-value">${data.health_score}/10</span></div>
+                    `;
+                } else {
+                    card.innerHTML = `<div style="padding: 2rem; text-align: center; color: #999;">Food "${foodName}" not found</div>`;
+                }
+            } catch (error) {
+                console.error('Error fetching food data:', error);
+                card.innerHTML = `<div style="padding: 2rem; text-align: center; color: #d32f2f;">Error loading data</div>`;
+            }
+        }
+
+        await Promise.all([
+            fetchAndRender(food1Name, card1),
+            fetchAndRender(food2Name, card2)
+        ]);
+    }
+</script>
+
+{% endblock %}

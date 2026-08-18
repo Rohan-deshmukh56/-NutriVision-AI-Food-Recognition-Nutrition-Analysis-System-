@@ -1,0 +1,909 @@
+{% extends 'base_new.html' %} {% block content %}
+<div class="profile-wrapper">
+    <div class="profile-container">
+        <!-- SIDEBAR -->
+        <div class="profile-sidebar">
+            <div class="profile-card" data-aos="fade-right" data-aos-duration="800">
+                <div class="profile-avatar-placeholder" style="width: 100px; height: 100px; border-radius: 50%; background: #f0f8f5; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; border: 3px solid #2E7D32; color: #2E7D32; font-size: 3rem;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2 class="profile-name">{{ current_user.name }}</h2>
+                <p class="profile-email">{{ current_user.email }}</p>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">{{ detections_count }}</span>
+                        <span class="stat-label">Detections</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">{{ avg_health }}</span>
+                        <span class="stat-label">Avg Health</span>
+                    </div>
+                </div>
+
+                <nav class="profile-menu">
+                    <a href="#overview" class="menu-item active">
+                        <i class="fas fa-user"></i> Profile Overview
+                    </a>
+                    <a href="#history" class="menu-item">
+                        <i class="fas fa-history"></i> Detection History
+                    </a>
+                    <a href="#favorites" class="menu-item">
+                        <i class="fas fa-heart"></i> Favorites
+                    </a>
+                    <a href="#compare" class="menu-item">
+                        <i class="fas fa-balance-scale"></i> Compare Foods
+                    </a>
+                    <a href="#preferences" class="menu-item">
+                        <i class="fas fa-cog"></i> Preferences
+                    </a>
+                    <a href="#settings" class="menu-item">
+                        <i class="fas fa-sliders-h"></i> Settings
+                    </a>
+                </nav>
+
+                <a href="/logout" class="btn btn-secondary" style="width: 100%; margin-top: 1rem; display: block; text-align: center; text-decoration: none;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="profile-content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="profile-section" data-aos="fade-up" data-aos-duration="800">
+                <div class="section-header">
+                    <h2>Profile Overview</h2>
+                    <button class="btn btn-primary btn-sm">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+
+                <div id="daily-diet" class="today-summary-card" data-aos="fade-up" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 2rem; border-radius: 1.5rem; margin-bottom: 2rem; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1.5rem; box-shadow: 0 10px 25px rgba(30, 60, 114, 0.15); position: relative; overflow: hidden;">
+                    <!-- Decorative circle -->
+                    <div style="position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+                    
+                    <div style="text-align: center; flex: 1; min-width: 120px; position: relative;">
+                        <div style="font-size: 0.75rem; opacity: 0.8; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;"><i class="fas fa-utensils"></i> Foods Today</div>
+                        <div style="font-size: 2.2rem; font-weight: 800; line-height: 1;">{{ foods_count | default(0) }}</div>
+                    </div>
+                    
+                    <div style="width: 1px; height: 50px; background: rgba(255,255,255,0.2); display: none; md: block;"></div>
+                    
+                    <div style="text-align: center; flex: 1; min-width: 120px; position: relative;">
+                        <div style="font-size: 0.75rem; opacity: 0.8; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;"><i class="fas fa-fire"></i> Calories</div>
+                        <div style="font-size: 2.2rem; font-weight: 800; line-height: 1;">{{ today_calories | default(0) }} <span style="font-size: 0.8rem; opacity: 0.6; font-weight: 400;">kcal</span></div>
+                    </div>
+                    
+                    <div style="width: 1px; height: 50px; background: rgba(255,255,255,0.2); display: none; md: block;"></div>
+                    
+                    <div style="text-align: center; flex: 1; min-width: 120px; position: relative;">
+                        <div style="font-size: 0.75rem; opacity: 0.8; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;"><i class="fas fa-bullseye"></i> Remaining</div>
+                        <div style="font-size: 2.2rem; font-weight: 800; line-height: 1; color: #4fc3f7;">{{ remaining_calories | default(calorie_goal) }} <span style="font-size: 0.8rem; opacity: 0.6; font-weight: 400;">kcal</span></div>
+                    </div>
+                    
+                    <div style="flex-basis: 100%; margin-top: 1rem; position: relative;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 500;">
+                            <span>Daily Goal: {{ calorie_goal }} kcal</span>
+                            <span style="background: rgba(255,255,255,0.2); padding: 1px 8px; border-radius: 8px;">{{ ((today_calories or 0) / (calorie_goal or 2000) * 100) | round(0) }}%</span>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); height: 10px; border-radius: 5px; overflow: hidden;">
+                            <div style="background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); height: 100%; width: {{ [((today_calories or 0) / (calorie_goal or 2000) * 100), 100] | min }}%; border-radius: 5px; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Email</label>
+                        <p>{{ current_user.email }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Name</label>
+                        <p>{{ current_user.name }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Daily Goal</label>
+                        <p>{{ current_user.calorie_goal }} Calories</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DETECTION HISTORY -->
+            <section id="history" class="profile-section" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
+                <div class="section-header">
+                    <h2>Recent Detections</h2>
+                    <a href="#" class="btn btn-secondary btn-sm">View All</a>
+                </div>
+
+                <div class="detection-history">
+                    {% for entry in history_entries %}
+                    <div class="history-item">
+                        <img src="{{ entry.image_path }}" alt="{{ entry.food_name }}" onerror="this.src='https://via.placeholder.com/80?text=Food'">
+                        <div class="history-info">
+                            <h4>{{ entry.food_name }}</h4>
+                            <p>Confidence: {{ (entry.confidence or 0) | round(1) }}%</p>
+                            <span class="history-date">{{ entry.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
+                        </div>
+                        <div class="history-nutrition">
+                            <span class="cal">{{ entry.calories }} cal</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div style="text-align: center; padding: 2rem; color: #999;">
+                        <p>No detections found yet. Start scanning food to see your history!</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- FAVORITE FOODS -->
+            <section id="favorites" class="profile-section" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
+                <div class="section-header">
+                    <h2>Favorite Foods</h2>
+                    <button class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Add New
+                    </button>
+                </div>
+
+                <div class="favorites-grid">
+                    <div class="favorite-card">
+                        <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=200&h=200&fit=crop" alt="Pizza">
+                        <h4>Pizza</h4>
+                        <p>Detected 12 times</p>
+                        <button class="btn btn-sm btn-secondary">
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    </div>
+
+                    <div class="favorite-card">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&h=200&fit=crop" alt="Salad">
+                        <h4>Salad</h4>
+                        <p>Detected 8 times</p>
+                        <button class="btn btn-sm btn-secondary">
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    </div>
+
+                    <div class="favorite-card">
+                        <img src="https://images.unsplash.com/photo-1585238341710-4dd0e06a4c4b?w=200&h=200&fit=crop" alt="Burger">
+                        <h4>Hamburger</h4>
+                        <p>Detected 6 times</p>
+                        <button class="btn btn-sm btn-secondary">
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPARE FOODS -->
+            <section id="compare" class="profile-section" data-aos="fade-up" data-aos-delay="250" data-aos-duration="800">
+                <div class="section-header">
+                    <h2>Compare Foods</h2>
+                    <button class="btn btn-secondary btn-sm" onclick="clearComparison()">
+                        <i class="fas fa-times"></i> Clear Comparison
+                    </button>
+                </div>
+
+                <div class="comparison-setup">
+                    <div class="food-selector">
+                        <label>Select First Food</label>
+                        <select class="form-control" id="food1" onchange="updateComparison()">
+                            <option value="">-- Choose a food --</option>
+                            <option value="pizza">🍕 Pizza</option>
+                            <option value="salad">🥗 Salad</option>
+                            <option value="hamburger">🍔 Hamburger</option>
+                            <option value="apple_pie">🥧 Apple Pie</option>
+                            <option value="fried_rice">🍚 Fried Rice</option>
+                            <option value="ice_cream">🍦 Ice Cream</option>
+                        </select>
+                    </div>
+
+                    <div class="vs-divider">VS</div>
+
+                    <div class="food-selector">
+                        <label>Select Second Food</label>
+                        <select class="form-control" id="food2" onchange="updateComparison()">
+                            <option value="">-- Choose a food --</option>
+                            <option value="pizza">🍕 Pizza</option>
+                            <option value="salad">🥗 Salad</option>
+                            <option value="hamburger">🍔 Hamburger</option>
+                            <option value="apple_pie">🥧 Apple Pie</option>
+                            <option value="fried_rice">🍚 Fried Rice</option>
+                            <option value="ice_cream">🍦 Ice Cream</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="comparisonResults" class="comparison-results" style="display: none; margin-top: 2rem;">
+                    <div class="comparison-grid">
+                        <!-- Food 1 -->
+                        <div class="comparison-card">
+                            <h3 id="food1Name"></h3>
+                            <img id="food1Image" src="" alt="Food 1" style="width: 100%; height: 200px; object-fit: cover; border-radius: 0.8rem; margin: 1rem 0;">
+                            <div class="nutrition-comparison">
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Calories</span>
+                                    <span class="nutrition-value" id="food1Cal">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Protein</span>
+                                    <span class="nutrition-value" id="food1Protein">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Carbs</span>
+                                    <span class="nutrition-value" id="food1Carbs">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Fat</span>
+                                    <span class="nutrition-value" id="food1Fat">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Fiber</span>
+                                    <span class="nutrition-value" id="food1Fiber">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Sugar</span>
+                                    <span class="nutrition-value" id="food1Sugar">-</span>
+                                </div>
+                                <div class="nutrition-row highlight">
+                                    <span class="nutrition-label">Health Score</span>
+                                    <span class="nutrition-value" id="food1Health">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Food 2 -->
+                        <div class="comparison-card">
+                            <h3 id="food2Name"></h3>
+                            <img id="food2Image" src="" alt="Food 2" style="width: 100%; height: 200px; object-fit: cover; border-radius: 0.8rem; margin: 1rem 0;">
+                            <div class="nutrition-comparison">
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Calories</span>
+                                    <span class="nutrition-value" id="food2Cal">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Protein</span>
+                                    <span class="nutrition-value" id="food2Protein">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Carbs</span>
+                                    <span class="nutrition-value" id="food2Carbs">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Fat</span>
+                                    <span class="nutrition-value" id="food2Fat">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Fiber</span>
+                                    <span class="nutrition-value" id="food2Fiber">-</span>
+                                </div>
+                                <div class="nutrition-row">
+                                    <span class="nutrition-label">Sugar</span>
+                                    <span class="nutrition-value" id="food2Sugar">-</span>
+                                </div>
+                                <div class="nutrition-row highlight">
+                                    <span class="nutrition-label">Health Score</span>
+                                    <span class="nutrition-value" id="food2Health">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-verdict" id="comparisonVerdict" style="margin-top: 2rem; padding: 1.5rem; background: #E8F5E9; border-left: 4px solid #2E7D32; border-radius: 0.8rem;">
+                        <h4 style="margin: 0 0 0.5rem 0;">💡 Comparison Insight</h4>
+                        <p id="verdictText" style="margin: 0; color: #333;"></p>
+                    </div>
+                </div>
+
+                <div id="noComparison" class="no-comparison" style="text-align: center; padding: 2rem; color: #999;">
+                    <p><i class="fas fa-info-circle" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i></p>
+                    <p>Select two foods above to compare their nutritional values and health benefits.</p>
+                </div>
+            </section>
+
+            <!-- PREFERENCES -->
+            <section id="preferences" class="profile-section" data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
+                <div class="section-header">
+                    <h2>Diet Preferences</h2>
+                </div>
+
+                <form class="preferences-form" action="/save_preferences" method="POST">
+                    <div class="form-group">
+                        <label>Daily Calorie Goal</label>
+                        <input type="number" name="calorie_goal" class="form-control" value="{{ current_user.calorie_goal }}" placeholder="Calories">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Allergies & Preferences</label>
+                        <textarea class="form-control" placeholder="List any food allergies or dietary restrictions..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked> Receive health recommendations
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked> Receive recipe suggestions
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Preferences
+                    </button>
+                </form>
+            </section>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-wrapper {
+        min-height: 100vh;
+        background: #F5F5F5;
+        padding: 2rem 0;
+    }
+    
+    .profile-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        gap: 2rem;
+        padding: 0 2rem;
+    }
+    
+    .profile-sidebar {
+        position: sticky;
+        top: 100px;
+        height: fit-content;
+    }
+    
+    .profile-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        text-align: center;
+    }
+    
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        object-fit: cover;
+        border: 3px solid #2E7D32;
+    }
+    
+    .profile-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0.5rem 0;
+    }
+    
+    .profile-email {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .profile-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 1.5rem 0;
+        border-top: 1px solid #F0F0F0;
+        border-bottom: 1px solid #F0F0F0;
+    }
+    
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2E7D32;
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+        color: #999;
+        text-transform: uppercase;
+    }
+    
+    .profile-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 1.5rem 0;
+    }
+    
+    .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.8rem;
+        color: #666;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .menu-item:hover,
+    .menu-item.active {
+        background: #F0F8F5;
+        color: #2E7D32;
+        font-weight: 600;
+    }
+    
+    .profile-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .profile-section {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #F0F0F0;
+    }
+    
+    .section-header h2 {
+        margin: 0;
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .info-item {
+        padding: 1rem;
+        background: #F9F9F9;
+        border-radius: 0.8rem;
+    }
+    
+    .info-item label {
+        display: block;
+        color: #999;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .info-item p {
+        margin: 0;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .detection-history {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .history-item {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1rem;
+        background: #F9F9F9;
+        border-radius: 0.8rem;
+        transition: all 0.3s ease;
+    }
+    
+    .history-item:hover {
+        background: #F0F8F5;
+    }
+    
+    .history-item img {
+        width: 80px;
+        height: 80px;
+        border-radius: 0.8rem;
+        object-fit: cover;
+    }
+    
+    .history-info {
+        flex: 1;
+    }
+    
+    .history-info h4 {
+        margin: 0 0 0.25rem;
+        font-size: 1rem;
+    }
+    
+    .history-info p {
+        margin: 0;
+        color: #666;
+        font-size: 0.9rem;
+    }
+    
+    .history-date {
+        display: block;
+        color: #999;
+        font-size: 0.8rem;
+        margin-top: 0.25rem;
+    }
+    
+    .history-nutrition {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .history-nutrition span {
+        padding: 0.5rem 1rem;
+        background: white;
+        border-radius: 0.6rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    
+    .cal {
+        color: #FF9800;
+    }
+    
+    .score {
+        color: #2E7D32;
+    }
+    
+    .favorites-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .favorite-card {
+        background: #F9F9F9;
+        border-radius: 1rem;
+        padding: 1rem;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    
+    .favorite-card:hover {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transform: translateY(-5px);
+    }
+    
+    .favorite-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 0.8rem;
+        margin-bottom: 1rem;
+    }
+    
+    .favorite-card h4 {
+        margin: 0.5rem 0;
+    }
+    
+    .favorite-card p {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .preferences-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .form-group label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #333;
+    }
+    
+    .form-control {
+        padding: 0.8rem;
+        border: 1.5px solid #E8E8E8;
+        border-radius: 0.8rem;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #2E7D32;
+        box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+    }
+    
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+    
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #666;
+        font-weight: normal;
+        cursor: pointer;
+        padding: 0.5rem 0;
+    }
+    
+    .checkbox-label input {
+        cursor: pointer;
+        accent-color: #2E7D32;
+        width: 18px;
+        height: 18px;
+    }
+    
+    .comparison-setup {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 1.5rem;
+        align-items: end;
+        margin-bottom: 1.5rem;
+    }
+    
+    .food-selector {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .food-selector label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #333;
+    }
+    
+    .vs-divider {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2E7D32;
+        text-align: center;
+        padding-bottom: 0.8rem;
+    }
+    
+    .comparison-results {
+        animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .comparison-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    
+    .comparison-card {
+        background: #F9F9F9;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        border: 2px solid #E8E8E8;
+        transition: all 0.3s ease;
+    }
+    
+    .comparison-card:hover {
+        border-color: #2E7D32;
+        box-shadow: 0 5px 15px rgba(46, 125, 50, 0.1);
+    }
+    
+    .comparison-card h3 {
+        margin: 0 0 0.5rem 0;
+        color: #2E7D32;
+        font-size: 1.3rem;
+    }
+    
+    .nutrition-comparison {
+        margin-top: 1rem;
+    }
+    
+    .nutrition-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #E8E8E8;
+    }
+    
+    .nutrition-row.highlight {
+        background: #E8F5E9;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        border-bottom: none;
+        font-weight: 700;
+        margin-top: 0.5rem;
+    }
+    
+    .nutrition-label {
+        color: #666;
+        font-weight: 500;
+    }
+    
+    .nutrition-value {
+        color: #333;
+        font-weight: 600;
+    }
+    
+    .comparison-verdict {
+        text-align: center;
+    }
+    
+    .no-comparison {
+        display: none;
+    }
+    
+    @media (max-width: 900px) {
+        .comparison-setup {
+            grid-template-columns: 1fr;
+            align-items: stretch;
+        }
+        .vs-divider {
+            transform: rotate(90deg);
+        }
+        .comparison-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    @media (max-width: 900px) {
+        .profile-container {
+            grid-template-columns: 1fr;
+        }
+        .profile-sidebar {
+            position: static;
+        }
+        .profile-card {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1.5rem;
+            text-align: left;
+            align-items: start;
+        }
+        .profile-avatar {
+            margin: 0;
+        }
+        .profile-name {
+            grid-column: 2;
+        }
+        .info-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .favorites-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 640px) {
+        .profile-container {
+            gap: 1rem;
+            padding: 0 1rem;
+        }
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+        .favorites-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    async function updateComparison() {
+        const food1Val = document.getElementById('food1').value;
+        const food2Val = document.getElementById('food2').value;
+
+        if (!food1Val || !food2Val) {
+            document.getElementById('comparisonResults').style.display = 'none';
+            document.getElementById('noComparison').style.display = 'block';
+            return;
+        }
+
+        if (food1Val === food2Val) {
+            document.getElementById('comparisonResults').style.display = 'none';
+            document.getElementById('noComparison').innerHTML = '<p><i class="fas fa-info-circle" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i></p><p>Please select two <strong>different</strong> foods to compare.</p>';
+            document.getElementById('noComparison').style.display = 'block';
+            return;
+        }
+
+        document.getElementById('noComparison').innerHTML = '<p><i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i></p><p>Fetching food data...</p>';
+        document.getElementById('noComparison').style.display = 'block';
+        document.getElementById('comparisonResults').style.display = 'none';
+
+        try {
+            const [resp1, resp2] = await Promise.all([
+                fetch(`/api/food-info/${encodeURIComponent(food1Val)}`),
+                fetch(`/api/food-info/${encodeURIComponent(food2Val)}`)
+            ]);
+
+            const [res1, res2] = await Promise.all([resp1.json(), resp2.json()]);
+
+            if (res1.success && res2.success) {
+                const food1 = res1.data;
+                const food2 = res2.data;
+
+                // Populate Food 1
+                document.getElementById('food1Name').textContent = food1.name;
+                document.getElementById('food1Image').src = food1.image || 'https://via.placeholder.com/400x300?text=No+Image';
+                document.getElementById('food1Cal').textContent = food1.nutrition.calories + ' kcal';
+                document.getElementById('food1Protein').textContent = food1.nutrition.protein + 'g';
+                document.getElementById('food1Carbs').textContent = food1.nutrition.carbs + 'g';
+                document.getElementById('food1Fat').textContent = food1.nutrition.fat + 'g';
+                document.getElementById('food1Fiber').textContent = food1.nutrition.fiber + 'g';
+                document.getElementById('food1Sugar').textContent = food1.nutrition.sugar + 'g';
+                document.getElementById('food1Health').textContent = food1.health_score + '/10';
+
+                // Populate Food 2
+                document.getElementById('food2Name').textContent = food2.name;
+                document.getElementById('food2Image').src = food2.image || 'https://via.placeholder.com/400x300?text=No+Image';
+                document.getElementById('food2Cal').textContent = food2.nutrition.calories + ' kcal';
+                document.getElementById('food2Protein').textContent = food2.nutrition.protein + 'g';
+                document.getElementById('food2Carbs').textContent = food2.nutrition.carbs + 'g';
+                document.getElementById('food2Fat').textContent = food2.nutrition.fat + 'g';
+                document.getElementById('food2Fiber').textContent = food2.nutrition.fiber + 'g';
+                document.getElementById('food2Sugar').textContent = food2.nutrition.sugar + 'g';
+                document.getElementById('food2Health').textContent = food2.health_score + '/10';
+
+                // Generate verdict
+                let verdict = '';
+                if (food1.health_score > food2.health_score) {
+                    verdict = food1.name + ' is the healthier choice with a score of ' + food1.health_score + ' vs ' + food2.health_score + '. ';
+                } else if (food2.health_score > food1.health_score) {
+                    verdict = food2.name + ' is the healthier choice with a score of ' + food2.health_score + ' vs ' + food1.health_score + '. ';
+                } else {
+                    verdict = 'Both foods have similar health scores. ';
+                }
+
+                if (food1.nutrition.calories < food2.nutrition.calories) {
+                    verdict += food1.name + ' has fewer calories (' + food1.nutrition.calories + ' vs ' + food2.nutrition.calories + ').';
+                } else if (food2.nutrition.calories < food1.nutrition.calories) {
+                    verdict += food2.name + ' has fewer calories (' + food2.nutrition.calories + ' vs ' + food1.nutrition.calories + ').';
+                }
+
+                document.getElementById('verdictText').textContent = verdict;
+                document.getElementById('comparisonResults').style.display = 'block';
+                document.getElementById('noComparison').style.display = 'none';
+            } else {
+                document.getElementById('noComparison').innerHTML = '<p><i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i></p><p>Could not find data for the selected foods.</p>';
+            }
+        } catch (error) {
+            console.error('Error in comparison:', error);
+            document.getElementById('noComparison').innerHTML = '<p><i class="fas fa-times-circle" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i></p><p>An error occurred while fetching food data.</p>';
+        }
+    }
+
+    function clearComparison() {
+        document.getElementById('food1').value = '';
+        document.getElementById('food2').value = '';
+        document.getElementById('comparisonResults').style.display = 'none';
+        document.getElementById('noComparison').innerHTML = '<p><i class="fas fa-info-circle" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i></p><p>Select two foods above to compare their nutritional values and health benefits.</p>';
+        document.getElementById('noComparison').style.display = 'block';
+    }
+</script>
+{% endblock %}

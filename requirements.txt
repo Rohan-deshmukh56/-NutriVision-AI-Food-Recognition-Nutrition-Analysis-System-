@@ -1,0 +1,12 @@
+Flask
+tensorflow==2.16.1
+sqlalchemy
+pymysql
+flask-login
+bcrypt
+python-dotenv
+requests
+Flask-Bcrypt
+Flask-SQLAlchemy
+Pillow
+numpy
